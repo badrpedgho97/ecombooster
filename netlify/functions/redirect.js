@@ -1,12 +1,12 @@
-// This is the serverless function that will handle the redirect.
+// This version uses an environment variable for the target URL.
 
 exports.handler = async function(event, context) {
-  // Define the website you want to redirect to.
-  // IMPORTANT: For a more flexible setup, see the optional "Environment Variable" step later.
-  const targetUrl = "[https://www.ecomboost.space/?github](https://www.ecomboost.space/?github)";
+  // Get the target URL from the environment variable named TARGET_URL.
+  // If it's not set, it will default to Google as a fallback.
+  const targetUrl = process.env.TARGET_URL || "[https://www.google.com](https://www.google.com)";
 
   return {
-    statusCode: 301, // 301 for permanent redirect
+    statusCode: 301,
     headers: {
       "Location": targetUrl,
     },
